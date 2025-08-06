@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <title>SPA挨拶アプリ</title>
+  </head>
+  <body>
+    <h1>名前を入力してください</h1>
+    <input type="text" id="name" />
+    <button onclick="sendName()">送信</button>
+
+    <p id="result"></p>
+
+    <script>
+      function sendName() {
+        const name = document.getElementById( "name" ).value;
+        const formData = new URLSearchParams();
+        formData.append( "name", name );
+
+        fetch("spahello", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: formData
+        })
+        .then( response => response.json() )
+        .then( data => {
+          document.getElementById( "result" ).textContent = data.message;
+        });
+				document.getElementById( "name" ).value = "";
+      }
+    </script>
+	
+  </body>
+</html>
